@@ -272,10 +272,10 @@ mod tests {
         let report = evaluate_u64(4, 4, 16, |x| x);
         assert!(report.exact);
         assert_eq!(16, report.samples);
-        for i in 0..4 {
-            for j in 0..4 {
+        for (i, row) in report.dependence[..4].iter().enumerate() {
+            for (j, dependence) in row[..4].iter().enumerate() {
                 let expected = if i == j { 1.0 } else { 0.0 };
-                assert!((report.dependence[i][j] - expected).abs() < CLOSED_FORM);
+                assert!((dependence - expected).abs() < CLOSED_FORM);
             }
         }
         assert!((report.max_sac_bias - 0.5).abs() < CLOSED_FORM);
@@ -310,10 +310,10 @@ mod tests {
             let g = (x & 1) & ((x >> 1) & 1);
             g | (g << 1)
         });
-        for i in 0..2 {
-            for j in 0..4 {
+        for row in &report.dependence[..2] {
+            for (j, dependence) in row[..4].iter().enumerate() {
                 let expected = if j <= 1 { 0.5 } else { 0.0 };
-                assert!((report.dependence[i][j] - expected).abs() < CLOSED_FORM);
+                assert!((dependence - expected).abs() < CLOSED_FORM);
             }
         }
         assert!((report.max_bic_abs_corr - 1.0).abs() < CLOSED_FORM);
