@@ -40,7 +40,7 @@
 //! # References
 //! NIST SP 800-90A Rev. 1, "Recommendation for Random Number Generation
 //! Using Deterministic Random Bit Generators", §10.1.2, 2015.
-//! [pubs/NIST-SP-800-90Ar1.pdf]
+//! [see BIB.md]
 //!
 //! # Author
 //! NIST (specification); Darrell Long (Rust implementation).

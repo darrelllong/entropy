@@ -20,7 +20,7 @@
 //!
 //! # References
 //! * M. Dworkin, "Recommendation for Block Cipher Modes of Operation",
-//!   *NIST SP 800-38A*, 2001, §6.5.  [pubs/NIST-SP-800-38A.pdf]
+//!   *NIST SP 800-38A*, 2001, §6.5.  [see BIB.md]
 //!
 //! # Author
 //! Morris Dworkin, NIST (SP 800-38A, the recommendation that specifies CTR

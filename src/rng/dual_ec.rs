@@ -60,15 +60,15 @@
 //!   Using Deterministic Random Bit Generators (Revised)," *NIST SP 800-90*,
 //!   March 2007: §10.3.1 (Table 4 and the Generate steps), Appendix A.1
 //!   (curves and points), Appendix E.2 (truncation).
-//!   [pubs/NIST-SP-800-90-2007.pdf]
+//!   [see BIB.md]
 //! * E. Barker and J. Kelsey, "Recommendation for Random Number Generation
 //!   Using Deterministic Random Bit Generators," *NIST SP 800-90*, June 2006.
 //!   Same Table 4 and Appendix A.1 points; its Generate lacks the
 //!   backtracking update that the 2007 revision inserted as step 14.
-//!   [pubs/NIST-SP-800-90-2006.pdf]
+//!   [see BIB.md]
 //! * E. Barker and J. Kelsey, *NIST SP 800-90A Rev. 1*, June 2015.  Its list
 //!   of revisions records that the Dual_EC_DRBG has been removed.
-//!   [pubs/NIST-SP-800-90Ar1.pdf]
+//!   [see BIB.md]
 //! * D. Bernstein, T. Lange, R. Niederhagen, "Dual EC: A Standardized Back
 //!   Door," *The New Codebreakers*, LNCS 9100, 2016.
 //!

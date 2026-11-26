@@ -19,26 +19,5 @@ pilot_result_*/
 # Local benchmark logs (kept locally, not committed)
 *.log
 
-# RustRover
-#  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
-#  be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
-#  and can be added to the global gitignore or merged into this file.  For a more nuclear
-#  option (not recommended) you can uncomment the following to ignore the entire idea folder.
-#.idea/
-
 # Python bytecode caches in scripts/ and tests/
 __pycache__/
-
-# AI-tooling local state
-.claude/
-.codex/
-CLAUDE.md
-AGENTS.md
-
-# Working documents: reviews, to-do lists and one-off reports stay local
-AUDIT.md
-SUGGESTIONS.md
-CHANGELOG.md
-POWER.md
-R-REPORT.md
-review/

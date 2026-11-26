@@ -39,25 +39,25 @@
 //! The stream ciphers the harness wraps, implemented in the sibling
 //! `cryptography` crate.
 //! * M. Boesgaard, M. Vesterager and E. Zenner, "A Description of the Rabbit
-//!   Stream Cipher Algorithm," RFC 4503, May 2006.  [pubs/rfc4503-rabbit.txt]
+//!   Stream Cipher Algorithm," RFC 4503, May 2006.  <https://www.rfc-editor.org/rfc/rfc4503.txt>
 //!   [Rabbit; the known-answer tests below use its Appendix A.2 vectors]
 //! * M. Boesgaard, M. Vesterager, T. Christensen and E. Zenner, "The Stream
 //!   Cipher Rabbit," eSTREAM description.
-//!   [pubs/rabbit-estream-description.pdf]  [§2.6, the extraction scheme]
+//!   <https://cr.yp.to/streamciphers/rabbit/desc.pdf>  [§2.6, the extraction scheme]
 //! * D. J. Bernstein, "Salsa20 specification," 2005.
-//!   <https://cr.yp.to/snuffle/spec.pdf>  [pubs/bernstein-2005-salsa20-spec.pdf]
+//!   <https://cr.yp.to/snuffle/spec.pdf>
 //!   [the Salsa20 cipher; §9's two expansion examples are a known-answer test
 //!   below]
 //! * ETSI/SAGE, "Specification of the 3GPP Confidentiality and Integrity
 //!   Algorithms UEA2 & UIA2, Document 2: SNOW 3G Specification," version 1.1.
-//!   [pubs/etsi-sage-snow3g-spec-v1.1.pdf]  [the SNOW 3G cipher; its test data
+//!   <https://www.gsma.com/security/wp-content/uploads/2019/05/snow3gspec.pdf>  [the SNOW 3G cipher; its test data
 //!   are in Document 3, Implementors' Test Data, version 1.1,
-//!   [pubs/etsi-sage-snow3g-testdata-v1.1.doc]]
+//!   <https://www.gsma.com/solutions-and-impact/technologies/security/wp-content/uploads/2019/05/Doc3-UEA2-UIA2-Spec-Implementors-Test-Data.doc>]
 //! * ETSI/SAGE, "Specification of the 3GPP Confidentiality and Integrity
 //!   Algorithms 128-EEA3 & 128-EIA3, Document 2: ZUC Specification,"
-//!   version 1.6.  [pubs/etsi-sage-zuc-spec-v1.6.pdf]  [the ZUC-128 cipher;
+//!   version 1.6.  <https://www.gsma.com/security/wp-content/uploads/2019/05/eea3eia3zucv16.pdf>  [the ZUC-128 cipher;
 //!   its test data are in Document 3, Implementor's Test Data, version 1.1,
-//!   [pubs/etsi-sage-zuc-testdata-v1.1.pdf]]
+//!   <https://www.gsma.com/security/wp-content/uploads/2019/05/eea3eia3testdatav11.pdf>]
 //!
 //! # Author
 //! M. Boesgaard, M. Vesterager, T. Pedersen, J. Christiansen and O. Scavenius
@@ -307,7 +307,7 @@ mod tests {
     const UIA2_SETS_5_AND_6_IV: &str = "6b22f737a96f393c6b227737296f393c";
 
     /// SNOW 3G: UEA2 & UIA2 Document 3, §3.3–§3.6, Test Sets 1–4.
-    /// [pubs/etsi-sage-snow3g-testdata-v1.1.doc]
+    /// <https://www.gsma.com/solutions-and-impact/technologies/security/wp-content/uploads/2019/05/Doc3-UEA2-UIA2-Spec-Implementors-Test-Data.doc>
     const SNOW3G_DOCUMENT_3: [KeystreamSet; 4] = [
         KeystreamSet {
             section: "3.3",
@@ -351,7 +351,7 @@ mod tests {
     /// SNOW 3G: UEA2 & UIA2 Document 3, §4.3–§4.7, UEA2 Test Sets 1–5: each
     /// set's K0–K3 and IV0–IV3 tables and its Keystream column, whose word
     /// number 0 is `z1`, with the LENGTH it stops at.
-    /// [pubs/etsi-sage-snow3g-testdata-v1.1.doc]
+    /// <https://www.gsma.com/solutions-and-impact/technologies/security/wp-content/uploads/2019/05/Doc3-UEA2-UIA2-Spec-Implementors-Test-Data.doc>
     const SNOW3G_DOCUMENT_3_UEA2: [KeystreamSet; 5] = [
         KeystreamSet {
             section: "4.3",
@@ -416,7 +416,7 @@ mod tests {
 
     /// SNOW 3G: UEA2 & UIA2 Document 3, §5.3–§5.8, UIA2 Test Sets 1–6: each
     /// set's K0–K3 and IV0–IV3 tables and its `z1`–`z5`.
-    /// [pubs/etsi-sage-snow3g-testdata-v1.1.doc]
+    /// <https://www.gsma.com/solutions-and-impact/technologies/security/wp-content/uploads/2019/05/Doc3-UEA2-UIA2-Spec-Implementors-Test-Data.doc>
     const SNOW3G_DOCUMENT_3_UIA2: [KeystreamSet; 6] = [
         KeystreamSet {
             section: "5.3",
@@ -469,7 +469,7 @@ mod tests {
     ];
 
     /// ZUC: 128-EEA3 & 128-EIA3 Document 3, §3.3–§3.6, Test Sets 1–4.
-    /// [pubs/etsi-sage-zuc-testdata-v1.1.pdf]
+    /// <https://www.gsma.com/security/wp-content/uploads/2019/05/eea3eia3testdatav11.pdf>
     const ZUC128_DOCUMENT_3: [KeystreamSet; 4] = [
         KeystreamSet {
             section: "3.3",
@@ -589,7 +589,7 @@ mod tests {
     /// SNOW 3G against ETSI/SAGE, "Specification of the 3GPP Confidentiality
     /// and Integrity Algorithms UEA2 & UIA2, Document 3: Implementors' Test
     /// Data," version 1.1, 25 October 2012.
-    /// [pubs/etsi-sage-snow3g-testdata-v1.1.doc]  [§3.3–§3.6, Test Sets 1–4]
+    /// <https://www.gsma.com/solutions-and-impact/technologies/security/wp-content/uploads/2019/05/Doc3-UEA2-UIA2-Spec-Implementors-Test-Data.doc>  [§3.3–§3.6, Test Sets 1–4]
     /// Section 3 is the bare SNOW 3G generator: `z1` and `z2` for each set,
     /// and for Test Set 4 also `z3` and `z2500`, which §3.6 clocks far enough
     /// to use every entry of the specification's tables.  Sections 4 and 5,
@@ -604,7 +604,7 @@ mod tests {
     }
 
     /// SNOW 3G against the UEA2 test data of the same Document 3.
-    /// [pubs/etsi-sage-snow3g-testdata-v1.1.doc]  [§4.3–§4.7, Test Sets 1–5]
+    /// <https://www.gsma.com/solutions-and-impact/technologies/security/wp-content/uploads/2019/05/Doc3-UEA2-UIA2-Spec-Implementors-Test-Data.doc>  [§4.3–§4.7, Test Sets 1–5]
     /// Each set prints the generator's key words K0–K3 and IV words IV0–IV3,
     /// which UEA2 derives from CK, COUNT-C, BEARER and DIRECTION, and a
     /// Keystream column that §4.2 calls "the 32-bit output from SNOW 3G",
@@ -621,7 +621,7 @@ mod tests {
     }
 
     /// SNOW 3G against the UIA2 test data of the same Document 3.
-    /// [pubs/etsi-sage-snow3g-testdata-v1.1.doc]  [§5.3–§5.8, Test Sets 1–6]
+    /// <https://www.gsma.com/solutions-and-impact/technologies/security/wp-content/uploads/2019/05/Doc3-UEA2-UIA2-Spec-Implementors-Test-Data.doc>  [§5.3–§5.8, Test Sets 1–6]
     /// Each set prints the generator's K0–K3 and IV0–IV3, which UIA2 derives
     /// from IK, COUNT-I, FRESH and DIRECTION, and its keystream words
     /// `z1`–`z5` (§5.2).  The strings in `SNOW3G_DOCUMENT_3_UIA2` were
@@ -639,7 +639,7 @@ mod tests {
     /// ZUC-128 against ETSI/SAGE, "Specification of the 3GPP Confidentiality
     /// and Integrity Algorithms 128-EEA3 & 128-EIA3, Document 3: Implementor's
     /// Test Data," version 1.1, 4 January 2011.
-    /// [pubs/etsi-sage-zuc-testdata-v1.1.pdf]  [§3.3–§3.6, Test Sets 1–4]
+    /// <https://www.gsma.com/security/wp-content/uploads/2019/05/eea3eia3testdatav11.pdf>  [§3.3–§3.6, Test Sets 1–4]
     /// Section 3 is the bare ZUC generator: `z1` and `z2` for each set, and
     /// for Test Set 4 also `z2000`, the last word of the 125th 64-byte chunk.
     /// Sections 4 and 5 print 128-EEA3 plaintexts and ciphertexts and

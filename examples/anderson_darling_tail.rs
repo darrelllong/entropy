@@ -6,7 +6,7 @@
 //! construction G. Marsaglia and J. C. W. Marsaglia describe for their own
 //! simulations ("Evaluating the Anderson-Darling Distribution," *Journal of
 //! Statistical Software* 9(2), 2004, §4, p. 5).
-//! [pubs/marsaglia-marsaglia-2004-anderson-darling.pdf]  1 − xₙ₊₁₋ᵢ comes from
+//! <https://www.jstatsoft.org/index.php/jss/article/download/v009i02/925>  1 − xₙ₊₁₋ᵢ comes from
 //! suffix sums, so neither end loses precision to cancellation.  Uniforms are
 //! ((w >> 11) + ½)·2⁻⁵³ for successive outputs w of xoshiro256**
 //! (`entropy::rng::Xoshiro256`).

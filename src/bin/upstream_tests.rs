@@ -7,10 +7,9 @@
 //!   of Random Number Generators," *ACM Transactions on Mathematical
 //!   Software* 33(4), Article 22, 2007, §5.2.1,
 //!   pp. 19–20 (`lecuyer2007testu01` in BIB.md).
-//!   [pubs/lecuyer-simard-2007-testu01.pdf]
+//!   [see BIB.md]
 //! * C. Doty-Humphrey, "PractRand: Practically Random — A C++ Library of
-//!   Statistical Tests for RNGs," 2018 (`practrand` in BIB.md; not in
-//!   `pubs/`).
+//!   Statistical Tests for RNGs," 2018 (`practrand` in BIB.md).
 //!
 //! Stream consumption.  For each generator the three probes read one stream
 //! in turn: HammingCorr, then HammingIndep, then FPF.  The number of words a

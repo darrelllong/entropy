@@ -2,7 +2,7 @@
 //!
 //! The method is G. Marsaglia and W. W. Tsang, "The Ziggurat Method for
 //! Generating Random Variables," *Journal of Statistical Software* 5(8),
-//! 2000 \[pubs/marsaglia-tsang-2000-ziggurat.pdf\].  The area under the
+//! 2000 <https://www.jstatsoft.org/index.php/jss/article/view/v005i08/623>.  The area under the
 //! half-normal density f(x) = e^{−x²/2} is cut into [`LAYERS`] pieces of
 //! equal area v: one base piece holding the rectangle [0, r] × [0, f(r)]
 //! together with the tail beyond r, and above it rectangles [0, xᵢ] × [f(xᵢ),

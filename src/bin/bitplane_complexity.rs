@@ -9,7 +9,7 @@
 //! * E. R. Berlekamp, *Algebraic Coding Theory*, Aegean Park Press, 1984,
 //!   cited with Massey (1969) for the algorithm by L'Ecuyer and Simard,
 //!   "TestU01," *ACM Transactions on Mathematical Software* 33(4), 2007,
-//!   p. 17.  [pubs/lecuyer-simard-2007-testu01.pdf]
+//!   p. 17.  [see BIB.md]
 //!
 //! The complexities come from `entropy::nist::linear_complexity::berlekamp_massey`
 //! (NIST SP 800-22 Rev. 1a, §2.10).

@@ -7,7 +7,7 @@
 //!
 //! # References
 //! * A. Rukhin et al., *NIST SP 800-22 Rev. 1a*, 2010, §2.5 and §3.5.
-//!   [pubs/NIST-SP-800-22r1a.pdf]
+//!   [see BIB.md]
 //! * I. N. Kovalenko, "Distribution of the linear rank of a random matrix,"
 //!   *Theory of Probability and its Applications* 17, pp. 342–346, 1972.
 //!   [Rank distribution of a random binary matrix, as cited in §3.5]

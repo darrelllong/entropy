@@ -36,10 +36,10 @@
 //!
 //! # References
 //! * A. Rukhin et al., *NIST SP 800-22 Rev. 1a*, 2010, §2.6 and §3.6.
-//!   [pubs/NIST-SP-800-22r1a.pdf]
+//!   [see BIB.md]
 //! * S. Kim, K. Umeno and A. Hasegawa, "Corrections of the NIST Statistical
 //!   Test Suite for Randomness," Cryptology ePrint Archive, Report 2004/018,
-//!   2004.  [pubs/kim-umeno-hasegawa-2004-nist-sts-corrections.pdf]
+//!   2004.  <https://eprint.iacr.org/2004/018.pdf>
 //!   [§3.1 threshold, §3.2 variance; cited in §3.6]
 //! * W. Killmann, J. Schüth, W. Thumser and I. Uludag, "A Note Concerning the
 //!   DFT Test in NIST Special Publication 800-22," T-Systems, Systems

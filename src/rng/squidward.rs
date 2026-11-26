@@ -17,7 +17,7 @@
 //! # References
 //! * National Institute of Standards and Technology, "Secure Hash Standard
 //!   (SHS)," *FIPS PUB 180-4*, August 2015.
-//!   [pubs/NIST-FIPS-180-4.pdf]
+//!   [see BIB.md]
 //!
 //! # Author
 //! NIST (SHA-256 specification); Darrell Long (Rust implementation).

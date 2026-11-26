@@ -9,7 +9,7 @@
 //!
 //! # References
 //! * A. Rukhin et al., *NIST SP 800-22 Rev. 1a*, 2010, §2.10.
-//!   [pubs/NIST-SP-800-22r1a.pdf]
+//!   [see BIB.md]
 //! * J. L. Massey, "Shift-register synthesis and BCH decoding,"
 //!   *IEEE Transactions on Information Theory* 15(1), pp. 122–127, January 1969.
 //!   DOI: 10.1109/TIT.1969.1054260.

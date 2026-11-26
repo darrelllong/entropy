@@ -3,7 +3,7 @@
 //! George Marsaglia and Wai Wan Tsang, "Some difficult-to-pass tests of
 //! randomness", *Journal of Statistical Software* 7(3), 2002
 //! (`marsaglia2002difficult` in BIB.md), pp. 5–6.
-//! [pubs/marsaglia-tsang-2002-difficult-tests.pdf]
+//! [see BIB.md]
 //!
 //! For each bit position of the 32-bit words, the test:
 //! - forms a bit stream of length 2²⁶ + 25 from that position of successive

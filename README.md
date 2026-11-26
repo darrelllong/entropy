@@ -180,14 +180,13 @@ The runner exercises, from the same `Rng` trait:
 - [src/main.rs](src/main.rs) and [src/bin](src/bin): the runner and the probes
 - [examples](examples): the programs that derive the reference tables and
   measure the null laws
-- [pubs](pubs): the standards and papers the code follows;
-  `pubs/SOURCES.tsv` records where each came from, and [BIB.md](BIB.md) holds
-  the BibTeX and marks what could not be kept (books, and papers whose
-  publishers refuse download)
+- [BIB.md](BIB.md): mathematical and algorithmic references;
+  [pubs/README.md](pubs/README.md) links to the source publications and
+  identifies the retained NIST known-answer vectors
 
 ## License
 
-BSD-2-Clause. See [LICENSE](LICENSE).
+BSD-3-Clause. See [LICENSE](LICENSE).
 
 ---
 

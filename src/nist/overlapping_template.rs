@@ -9,7 +9,7 @@
 //!
 //! # References
 //! * A. Rukhin et al., *NIST SP 800-22 Rev. 1a*, 2010, §2.8 and §3.8.
-//!   [pubs/NIST-SP-800-22r1a.pdf]
+//!   [see BIB.md]
 //! * K. Hamano and T. Kaneko, "The Correction of the Overlapping Template
 //!   Matching Test Included in NIST Randomness Test Suite," *IEICE
 //!   Transactions on Fundamentals of Electronics, Communications and Computer Sciences*

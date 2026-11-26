@@ -51,11 +51,11 @@
 //!
 //! # References
 //! * D. J. Bernstein, "ChaCha, a variant of Salsa20", Workshop Record of
-//!   SASC 2008.  <https://cr.yp.to/chacha/chacha-20080128.pdf>
-//!   [pubs/bernstein-2008-chacha.pdf]  [The ChaCha20 algorithm; §3.2 fills
+//!   SASC 2008.
+//!   <https://cr.yp.to/chacha/chacha-20080128.pdf>  [The ChaCha20 algorithm; §3.2 fills
 //!   the matrix with constants, key, block counter and nonce]
 //! * Y. Nir and A. Langley, "ChaCha20 and Poly1305 for IETF Protocols,"
-//!   RFC 8439, June 2018.  [pubs/rfc8439-chacha20-poly1305.txt]  [§2.3: the
+//!   RFC 8439, June 2018.  <https://www.rfc-editor.org/rfc/rfc8439.txt>  [§2.3: the
 //!   96-bit-nonce, 32-bit-counter layout and little-endian serialization that
 //!   `cryptography::ChaCha20` follows, where the original ChaCha had a 64-bit
 //!   nonce and a 64-bit counter; §2.3.2, §2.4.2 and Appendix A.1 supply the

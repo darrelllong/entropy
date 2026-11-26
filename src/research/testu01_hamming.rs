@@ -3,7 +3,7 @@
 //! P. L'Ecuyer and R. Simard, "TestU01: A C Library for Empirical Testing of
 //! Random Number Generators," *ACM Transactions on Mathematical Software*
 //! 33(4), Article 22, 2007, §5.2.1, "Hamming weights", pp. 19–20
-//! (`lecuyer2007testu01` in BIB.md).  [pubs/lecuyer-simard-2007-testu01.pdf]
+//! (`lecuyer2007testu01` in BIB.md).  [see BIB.md]
 //! The independence test is from P. L'Ecuyer and R. Simard, "Beware of
 //! linear congruential generators with multipliers of the form
 //! a = ±2^q ± 2^r," *ACM Transactions on Mathematical Software* 25(3),

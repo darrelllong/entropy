@@ -16,7 +16,7 @@ pub mod webster_tavares;
 ///
 /// P. L'Ecuyer and R. Simard, "TestU01: A C Library for Empirical Testing of
 /// Random Number Generators," *ACM Transactions on Mathematical Software*
-/// 33(4), Article 22, 2007, p. 22.  [pubs/lecuyer-simard-2007-testu01.pdf]
+/// 33(4), Article 22, 2007, p. 22.  [see BIB.md]
 ///
 /// Shared by `testu01_hamming` and `testu01_lz`; callers guarantee `s >= 1`
 /// and `r + s <= 32`.

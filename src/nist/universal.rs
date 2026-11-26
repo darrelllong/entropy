@@ -12,11 +12,11 @@
 //!
 //! # References
 //! * A. Rukhin et al., *NIST SP 800-22 Rev. 1a*, 2010, §2.9.
-//!   [pubs/NIST-SP-800-22r1a.pdf]
+//!   [see BIB.md]
 //! * U. M. Maurer, "A universal statistical test for random bit generators,"
 //!   *Journal of Cryptology* 5(2), pp. 89–105, 1992.
 //!   DOI: 10.1007/BF00193563.
-//!   [pubs/maurer-1992-universal-test.pdf]
+//!   [see BIB.md]
 //!   [Table I: expected value of f_TU and variance of log₂ Aₙ for L = 1..16;
 //!   eq. (13): c(L, K)]
 

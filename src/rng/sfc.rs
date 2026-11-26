@@ -21,7 +21,6 @@
 //!
 //! B. Jenkins, "A small noncryptographic PRNG", 2007.
 //! <http://burtleburtle.net/bob/rand/smallprng.html>
-//! [pubs/jenkins-2007-smallprng.html]
 //!
 //! # Author
 //! Chris Doty-Humphrey (SFC64); Bob Jenkins (JSF64).
@@ -102,7 +101,7 @@ pub struct Jsf64 {
 
 impl Jsf64 {
     /// The value Jenkins's `raninit` gives state word `a` before the seed
-    /// fills `b`, `c` and `d`.  [pubs/jenkins-2007-smallprng.html]
+    /// fills `b`, `c` and `d`.  <http://burtleburtle.net/bob/rand/smallprng.html>
     pub const INITIAL_A: u64 = 0xf1ea_5eed;
 
     /// Construct from a single 64-bit seed.

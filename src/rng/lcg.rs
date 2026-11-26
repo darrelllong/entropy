@@ -6,7 +6,7 @@
 //!
 //! # References
 //! * K. Thompson and D. M. Ritchie, *Unix Programmer's Manual*, 7th Edition,
-//!   Bell Laboratories, 1979.  [pubs/v7-unix-programmers-manual-vol1.pdf]
+//!   Bell Laboratories, 1979.  <https://plan9.io/7thEdMan/v7vol1.pdf>
 //!   [`rand(3)` describes a congruential generator with period 2³² and 15-bit
 //!   output but does not print a=1103515245, c=12345; those are the C
 //!   standard's sample `rand()` parameters]

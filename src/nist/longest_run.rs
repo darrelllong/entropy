@@ -11,7 +11,7 @@
 //!
 //! # References
 //! * A. Rukhin et al., *NIST SP 800-22 Rev. 1a*, 2010, §2.4 and §3.4.
-//!   [pubs/NIST-SP-800-22r1a.pdf]
+//!   [see BIB.md]
 //! * P. Revesz, *Random Walk in Random and Non-Random Environments*,
 //!   World Scientific, 1990.  [Source §3.4 names for the class probabilities]
 

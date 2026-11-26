@@ -872,7 +872,7 @@ fn ad_errfix(n: usize, x: f64) -> f64 {
 /// G. Marsaglia and J. C. W. Marsaglia, "Evaluating the Anderson-Darling
 /// Distribution," *Journal of Statistical Software* 9(2), 2004, §§2–4,
 /// pp. 2–5 (`marsaglia2004anderson` in BIB.md).
-/// [pubs/marsaglia-marsaglia-2004-anderson-darling.pdf]  In their summary
+/// <https://www.jstatsoft.org/index.php/jss/article/download/v009i02/925>  In their summary
 /// (p. 5), Pr(Aₙ < z) = ADinf(z) + errfix(n, ADinf(z)): ADinf is the limiting
 /// distribution, evaluated by the series of §2, and errfix a correction
 /// fitted to simulation, stated good to about ±5·10⁻⁵ for n = 8, 16, 32, 64

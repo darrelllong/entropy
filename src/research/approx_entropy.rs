@@ -19,7 +19,7 @@
 //!
 //! # References
 //! NIST SP 800-22 Rev. 1a, §2.12 — "Approximate Entropy Test", 2010.
-//! [pubs/NIST-SP-800-22r1a.pdf]
+//! [see BIB.md]
 //!
 //! # Author
 //! NIST (specification); Darrell Long (Rust implementation).

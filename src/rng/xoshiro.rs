@@ -16,7 +16,7 @@
 //! * D. Blackman and S. Vigna, "Scrambled Linear Pseudorandom Number
 //!   Generators", *ACM Transactions on Mathematical Software* 47(4), 2021.
 //!   DOI: 10.1145/3460772.  [BIB.md: blackman2021xoshiro]
-//!   [pubs/blackman-vigna-2021-scrambled-linear-prngs.pdf] (arXiv:1805.01407v3)
+//!   <https://arxiv.org/pdf/1805.01407> (arXiv:1805.01407v3)
 //!   [Figs. 1 and 4 give the xoroshiro128 and xoshiro256 code, Table 2 their
 //!   engine parameters (A, B, C) = (24, 16, 37) and (A, B) = (17, 45), and
 //!   Table 3 the `**` scrambler's (S, R, T) = (5, 7, 9)]

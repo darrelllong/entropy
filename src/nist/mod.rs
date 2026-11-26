@@ -2,7 +2,7 @@
 //!
 //! Reference: Rukhin et al., *A Statistical Test Suite for Random and
 //! Pseudorandom Number Generators for Cryptographic Applications*,
-//! NIST SP 800-22 Rev 1a (2010).  `pubs/NIST-SP-800-22r1a.pdf`
+//! NIST SP 800-22 Rev 1a (2010).  BIB.md
 //!
 //! Each sub-module corresponds to one section of the document.  The unit
 //! tests run the publication's worked examples, including those on the first

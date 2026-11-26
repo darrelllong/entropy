@@ -9,7 +9,7 @@
 //!
 //! # References
 //! * A. Rukhin et al., *NIST SP 800-22 Rev. 1a*, 2010, §2.14 and §3.14.
-//!   [pubs/NIST-SP-800-22r1a.pdf]
+//!   [see BIB.md]
 
 use crate::{math::chi2_pvalue, result::TestResult};
 

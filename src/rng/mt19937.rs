@@ -13,7 +13,7 @@
 //!
 //! # References
 //! * M. Matsumoto and T. Nishimura, 1998, as above.
-//!   [pubs/matsumoto-nishimura-1998-mersenne-twister.pdf]
+//!   <http://www.math.sci.hiroshima-u.ac.jp/m-mat/MT/ARTICLES/mt.pdf>
 //! * ISO/IEC 14882, [rand.predef]: the 10 000th output of a default-seeded
 //!   `mt19937`.
 //!

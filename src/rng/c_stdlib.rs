@@ -16,7 +16,7 @@
 //!
 //! # References
 //! * K. Thompson and D. M. Ritchie, *Unix Programmer's Manual*, 7th Edition,
-//!   Bell Laboratories, 1979.  [pubs/v7-unix-programmers-manual-vol1.pdf]
+//!   Bell Laboratories, 1979.  <https://plan9.io/7thEdMan/v7vol1.pdf>
 //!   [`rand(3)` describes a multiplicative congruential generator with period
 //!   2³² returning 0 to 2¹⁵ − 1, the shape of `SystemVRand`; the
 //!   1103515245/12345 parameters are those of the sample `rand()` in the C
@@ -32,7 +32,7 @@
 //!   [Subtractive generator used by Windows/.NET `System.Random`]
 //! * J. P. Hughes, "BADRANDOM: The Effect and Mitigations for Low Entropy
 //!   Random Numbers in TLS," PhD thesis, UC Santa Cruz, 2021.
-//!   [pubs/hughes-2022-badrandom-the-effect-and-mitigations-for-low-entropy-random-numbers-in-tls.pdf]
+//!   [see BIB.md]
 //!   [§2 surveys historical weak libc generators of this class as prior failure modes]
 //! * IEEE Std 1003.1 (POSIX.1), *The Open Group Base Specifications*, Issue 8, 2024.
 //!   [Normative specification of `rand()`, `rand_r()`, and `mrand48()`]

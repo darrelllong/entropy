@@ -10,7 +10,7 @@
 //! # Author
 //! George Marsaglia, "Xorshift RNGs", *Journal of Statistical Software* 8(14),
 //! 2003.  <https://doi.org/10.18637/jss.v008.i14>
-//! [pubs/marsaglia-2003-xorshift-rngs.pdf]
+//! <https://www.jstatsoft.org/index.php/jss/article/download/v008i14/916>
 
 use super::{
     jump::{advance_linear, annihilating_polynomial, Poly},

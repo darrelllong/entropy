@@ -19,7 +19,7 @@
 //! * M. E. O'Neill, "PCG: A Family of Simple Fast Space-Efficient
 //!   Statistically Good Algorithms for Random Number Generation", Harvey Mudd
 //!   College Technical Report HMC-CS-2014-0905, 2014.
-//!   [pubs/oneill-2014-pcg.pdf]  [§6.3.1 defines the PCG-XSH-RR output
+//!   <https://www.pcg-random.org/pdf/hmc-cs-2014-0905.pdf>  [§6.3.1 defines the PCG-XSH-RR output
 //!   function, §6.3.3 PCG-XSL-RR]
 //! * M. E. O'Neill, <https://www.pcg-random.org>: the default multipliers,
 //!   the stream seeding (state 0, advance, add the seed, advance) and the

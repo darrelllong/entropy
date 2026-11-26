@@ -11,7 +11,7 @@
 //!
 //! # References
 //! * A. Rukhin et al., *NIST SP 800-22 Rev. 1a*, 2010, §2.15 and §3.15.
-//!   [pubs/NIST-SP-800-22r1a.pdf]
+//!   [see BIB.md]
 
 use crate::{math::erfc, result::TestResult};
 use std::f64::consts::SQRT_2;
