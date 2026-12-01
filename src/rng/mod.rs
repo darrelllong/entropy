@@ -18,6 +18,8 @@ pub mod corpus;
 #[cfg(feature = "cryptography")]
 pub mod crypto_cprng;
 #[cfg(feature = "cryptography")]
+mod drbg_adapter;
+#[cfg(feature = "cryptography")]
 pub mod dual_ec;
 #[cfg(feature = "cryptography")]
 pub mod hash_drbg;

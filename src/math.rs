@@ -1143,6 +1143,47 @@ pub fn dft_magnitudes(x: &[f64]) -> Vec<f64> {
 
 // ── GF(2) rank ────────────────────────────────────────────────────────────────
 
+/// Probability of rank `rank` for a uniform binary `rows` by `cols` matrix.
+/// The direct product formula of NIST SP 800-22 §3.5.
+#[cfg(feature = "batteries")]
+#[must_use]
+pub(crate) fn gf2_rank_probability(rows: usize, cols: usize, rank: usize) -> f64 {
+    if rank > rows.min(cols) {
+        return 0.0;
+    }
+    let (r, m, q) = (rank as f64, rows as f64, cols as f64);
+    let product: f64 = (0..rank)
+        .map(|i| {
+            let i = i as f64;
+            (1.0 - (i - q).exp2()) * (1.0 - (i - m).exp2()) / (1.0 - (i - r).exp2())
+        })
+        .product();
+    (r * (q + m - r) - m * q).exp2() * product
+}
+
+/// DIEHARD's logarithmic evaluation of the same rank law.
+/// Keep its accumulation order: replacing it with the direct product changes
+/// the pinned battery p-values after pooling the small tail probabilities.
+/// NIST uses the direct product for its tighter exact-probability checks.
+#[cfg(feature = "batteries")]
+pub(crate) fn gf2_rank_probability_log(rows: usize, cols: usize, rank: usize) -> f64 {
+    if rank > rows.min(cols) {
+        return 0.0;
+    }
+    if rank == 0 {
+        return 2f64.powi(-((rows * cols) as i32));
+    }
+    let mut log_prob = -((rows * cols) as f64) * std::f64::consts::LN_2;
+    for i in 0..rank {
+        let ip = i as i32;
+        let rows_term = 2f64.powi(rows as i32) - 2f64.powi(ip);
+        let cols_term = 2f64.powi(cols as i32) - 2f64.powi(ip);
+        let rank_term = 2f64.powi(rank as i32) - 2f64.powi(ip);
+        log_prob += rows_term.ln() + cols_term.ln() - rank_term.ln();
+    }
+    log_prob.exp()
+}
+
 /// GF(2) rank of a binary matrix via Gaussian elimination, shared between
 /// the NIST SP 800-22 matrix-rank test and the DIEHARD binary-rank test.
 ///

@@ -20,7 +20,9 @@
 //! distribution.
 
 use crate::{
-    math::{chi_square_pooled_tails, gf2_rank, igamc},
+    math::{
+        chi_square_pooled_tails, gf2_rank, gf2_rank_probability_log as gf2_rank_probability, igamc,
+    },
     result::TestResult,
 };
 
@@ -218,26 +220,6 @@ fn theoretical_probs(rows: usize, cols: usize) -> (f64, f64, f64, f64) {
         .map_or(0.0, |k| gf2_rank_probability(rows, cols, k));
     let p_tail = (1.0 - p_full - p_full_minus_1 - p_full_minus_2).max(0.0);
     (p_full, p_full_minus_1, p_full_minus_2, p_tail)
-}
-
-/// P(rank = `rank`) for a uniformly random `rows` × `cols` matrix over GF(2),
-/// by the product formula in the module documentation, summed in logarithms.
-fn gf2_rank_probability(rows: usize, cols: usize, rank: usize) -> f64 {
-    if rank > rows.min(cols) {
-        return 0.0;
-    }
-    if rank == 0 {
-        return 2f64.powi(-((rows * cols) as i32));
-    }
-    let mut log_prob = -((rows * cols) as f64) * std::f64::consts::LN_2;
-    for i in 0..rank {
-        let ip = i as i32;
-        let rows_term = 2f64.powi(rows as i32) - 2f64.powi(ip);
-        let cols_term = 2f64.powi(cols as i32) - 2f64.powi(ip);
-        let rank_term = 2f64.powi(rank as i32) - 2f64.powi(ip);
-        log_prob += rows_term.ln() + cols_term.ln() - rank_term.ln();
-    }
-    log_prob.exp()
 }
 
 #[cfg(test)]

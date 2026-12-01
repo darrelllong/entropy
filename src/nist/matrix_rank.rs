@@ -16,34 +16,19 @@
 //!   pp. 147–156, 1985.  [Same result, as cited in §3.5]
 
 use crate::{
-    math::{chi2_pvalue, gf2_rank},
+    math::{chi2_pvalue, gf2_rank, gf2_rank_probability},
     result::TestResult,
 };
 
 const ROWS: usize = 32;
 const COLS: usize = 32;
 
-/// Probability that a `rows`×`cols` matrix of independent uniform bits has
-/// GF(2) rank `r` (SP 800-22 §3.5):
-///
-/// p_r = 2^{r(Q+M−r)−MQ} ∏_{i=0}^{r−1} (1 − 2^{i−Q})(1 − 2^{i−M}) / (1 − 2^{i−r})
-///
-/// with M = `rows` and Q = `cols`.  §2.5.4 prints the 32×32 values rounded to
-/// 0.2888, 0.5776 and 0.1336; the §2.5.8 example uses the unrounded ones.
-fn rank_probability(r: usize, rows: usize, cols: usize) -> f64 {
-    let (r, m, q) = (r as i32, rows as i32, cols as i32);
-    let product: f64 = (0..r)
-        .map(|i| (1.0 - 2f64.powi(i - q)) * (1.0 - 2f64.powi(i - m)) / (1.0 - 2f64.powi(i - r)))
-        .product();
-    2f64.powi(r * (q + m - r) - m * q) * product
-}
-
 /// χ² of §2.5.4 step (4) for the counts of full-rank, rank-31 and lower-rank
 /// matrices, against p₃₂, p₃₁ and 1 − p₃₂ − p₃₁.
 fn rank_chi_square(f_32: usize, f_31: usize, f_less: usize) -> f64 {
     let n = (f_32 + f_31 + f_less) as f64;
-    let p_32 = rank_probability(ROWS, ROWS, COLS);
-    let p_31 = rank_probability(ROWS - 1, ROWS, COLS);
+    let p_32 = gf2_rank_probability(ROWS, COLS, ROWS);
+    let p_31 = gf2_rank_probability(ROWS, COLS, ROWS - 1);
     let p_less = 1.0 - p_32 - p_31;
     [(f_32, p_32), (f_31, p_31), (f_less, p_less)]
         .into_iter()
@@ -127,8 +112,8 @@ mod tests {
 
     #[test]
     fn rank_probabilities_match_exact_evaluation() {
-        let p_32 = rank_probability(32, ROWS, COLS);
-        let p_31 = rank_probability(31, ROWS, COLS);
+        let p_32 = gf2_rank_probability(ROWS, COLS, 32);
+        let p_31 = gf2_rank_probability(ROWS, COLS, 31);
         assert!((p_32 - EXACT_P32).abs() < EXACT_PROBABILITY, "p₃₂ = {p_32}");
         assert!((p_31 - EXACT_P31).abs() < EXACT_PROBABILITY, "p₃₁ = {p_31}");
     }
@@ -137,7 +122,7 @@ mod tests {
     /// cell 1 − p₃₂ − p₃₁ is the mass of ranks 0..=30.
     #[test]
     fn rank_distribution_sums_to_one() {
-        let p = |r| rank_probability(r, ROWS, COLS);
+        let p = |r| gf2_rank_probability(ROWS, COLS, r);
         let total: f64 = (0..=32).map(p).sum();
         assert!((total - 1.0).abs() < PROBABILITY_SUM, "Σ p_r = {total}");
         let lower: f64 = (0..=30).map(p).sum();

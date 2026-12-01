@@ -3,11 +3,11 @@
 //!
 //! The mechanism (`HMAC_DRBG_Update`, Generate, the reseed interval and
 //! wiping of K and V) is `cryptography::HmacDrbg`; this module seeds it,
-//! defines the stream the battery reads, and adapts it to [`Rng`].
+//! defines the stream the battery reads, and adapts it to [`Rng`](super::Rng).
 //!
 //! - [`from_os_rng`](HmacDrbg::from_os_rng) seeds from 384 bits of OS entropy
 //!   (entropy_input 32 bytes, nonce 16 bytes) with an empty personalization.
-//! - The streaming [`Rng`] path makes one Generate request of 32 bytes per
+//! - The streaming [`Rng`](super::Rng) path makes one Generate request of 32 bytes per
 //!   refill, with no additional input, so a long `next_u32` stream is a
 //!   *sequence* of one-block Generate calls, each ending in an Update, not a
 //!   single multi-block Generate.  For a CAVP-conformant single
@@ -45,13 +45,8 @@
 //! # Author
 //! NIST (specification); Darrell Long (Rust implementation).
 
-use cryptography::DrbgError;
-
-use super::{
-    os::{os_random, OS_FAILED},
-    ByteBuffered, Rng,
-};
-use std::io;
+#[cfg(test)]
+use super::Rng;
 
 /// HMAC-SHA-256 output, in bytes: one block and one streaming refill.
 const OUT: usize = 32;
@@ -60,133 +55,13 @@ const OUT: usize = 32;
 /// strength.
 const ENTROPY_BYTES: usize = 32;
 
-/// Nonce drawn by [`HmacDrbg::from_os_rng`]: half the security strength
-/// (SP 800-90A §8.6.7).
-const NONCE_BYTES: usize = 16;
-
-/// HMAC_DRBG instantiated with HMAC-SHA-256 per NIST SP 800-90A §10.1.2.
-pub struct HmacDrbg {
-    core: cryptography::HmacDrbg,
-    /// Output of the current streaming Generate request.
-    buf: [u8; OUT],
-    offset: usize,
-}
-
-/// The mechanism's refusal, as a panic: this adapter neither reseeds nor
-/// splits a request.
-fn refused(error: DrbgError) -> ! {
-    panic!("HMAC_DRBG: {error}")
-}
-
-impl HmacDrbg {
-    fn from_core(core: cryptography::HmacDrbg) -> Self {
-        Self {
-            core,
-            buf: [0u8; OUT],
-            offset: OUT, // force refill on first use
-        }
-    }
-
-    /// Instantiate from OS entropy (entropy_input 32 bytes, nonce 16 bytes).
-    ///
-    /// # Panics
-    /// Panics if the operating system's entropy source fails;
-    /// [`Self::try_from_os_rng`] returns the error instead.
-    #[must_use]
-    pub fn from_os_rng() -> Self {
-        Self::try_from_os_rng().expect(OS_FAILED)
-    }
-
-    /// Instantiate from the operating system, as [`Self::from_os_rng`].
-    ///
-    /// # Errors
-    /// Any error from [`os_random`].
-    pub fn try_from_os_rng() -> io::Result<Self> {
-        let mut seed = [0u8; ENTROPY_BYTES + NONCE_BYTES];
-        os_random(&mut seed)?;
-        let (entropy_input, nonce) = seed.split_at(ENTROPY_BYTES);
-        let core = cryptography::HmacDrbg::instantiate(entropy_input, nonce, &[])
-            .unwrap_or_else(|e| refused(e));
-        cryptography::zeroize_slice(&mut seed);
-        Ok(Self::from_core(core))
-    }
-
-    /// Instantiate deterministically from explicit entropy input, nonce, and
-    /// personalization string (SP 800-90A §10.1.2.3, seed_material =
-    /// entropy_input ‖ nonce ‖ personalization_string).
-    ///
-    /// Exposed for known-answer testing and reproducible discrete use; the
-    /// battery uses [`from_os_rng`](Self::from_os_rng).
-    ///
-    /// # Panics
-    /// Panics if `entropy_input` is shorter than 32 bytes or `nonce` shorter
-    /// than 16, below the 256-bit security strength.
-    #[must_use]
-    pub fn from_entropy(entropy_input: &[u8], nonce: &[u8], personalization: &[u8]) -> Self {
-        let core = cryptography::HmacDrbg::instantiate(entropy_input, nonce, personalization)
-            .unwrap_or_else(|e| refused(e));
-        Self::from_core(core)
-    }
-
-    /// SP 800-90A §10.1.2.5 Generate: exactly `nbytes` as one discrete
-    /// request, with no re-keying between its blocks and one Update at the
-    /// end.  This is the CAVP-conformant path; the streaming [`Rng`] path
-    /// re-keys after every 32-byte block.
-    ///
-    /// # Panics
-    /// Panics past the reseed interval, or if `nbytes` exceeds 2¹⁹ bits.
-    pub fn generate(&mut self, nbytes: usize, additional_input: &[u8]) -> Vec<u8> {
-        let mut out = vec![0u8; nbytes];
-        self.core
-            .generate(&mut out, additional_input)
-            .unwrap_or_else(|e| refused(e));
-        out
-    }
-}
-
-impl ByteBuffered<OUT> for HmacDrbg {
-    fn buffer(&self) -> &[u8; OUT] {
-        &self.buf
-    }
-
-    fn offset_mut(&mut self) -> &mut usize {
-        &mut self.offset
-    }
-
-    /// One Generate request of one block, no additional input.
-    fn refill(&mut self) {
-        self.core
-            .generate(&mut self.buf, &[])
-            .unwrap_or_else(|e| refused(e));
-    }
-}
-
-impl Default for HmacDrbg {
-    fn default() -> Self {
-        Self::from_os_rng()
-    }
-}
-
-impl Rng for HmacDrbg {
-    fn next_u32(&mut self) -> u32 {
-        u32::from_le_bytes(self.take_bytes::<4>())
-    }
-    fn next_u64(&mut self) -> u64 {
-        u64::from_le_bytes(self.take_bytes::<8>())
-    }
-
-    /// From the buffer, eight bytes per word.
-    fn fill_native(&mut self, bytes: &mut [u8]) {
-        self.fill_words(bytes);
-    }
-}
-
-impl Drop for HmacDrbg {
-    /// Wipe the buffered output; the mechanism wipes K and V itself.
-    fn drop(&mut self) {
-        cryptography::zeroize_slice(&mut self.buf);
-    }
-}
+super::drbg_adapter::define_drbg_adapter!(
+    HmacDrbg,
+    cryptography::HmacDrbg,
+    OUT,
+    ENTROPY_BYTES,
+    "HMAC_DRBG"
+);
 
 #[cfg(test)]
 mod tests {
@@ -306,7 +181,7 @@ mod tests {
         assert_eq!(returned, expected);
     }
 
-    /// Streaming [`Rng`] path golden: 4096 `next_u32` words (512 refills,
+    /// Streaming [`Rng`](super::Rng) path golden: 4096 `next_u32` words (512 refills,
     /// each one HMAC step followed by `HMAC_DRBG_Update` with no provided
     /// data).  Values come from an independent Python `hmac`/`hashlib`
     /// replica of this streaming layout; the KATs above only reach

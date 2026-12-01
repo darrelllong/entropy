@@ -34,36 +34,10 @@ const STATES: [i32; 18] = [
 /// # Reference
 /// Rukhin et al., NIST SP 800-22 Rev 1a (2010), §2.15.
 pub fn random_excursions_variant(bits: &[u8]) -> TestResult {
-    let results = random_excursions_variant_all(bits);
-    let m = results.len() as f64;
-    results
-        .into_iter()
-        .min_by(|a, b| {
-            a.p_value
-                .partial_cmp(&b.p_value)
-                .unwrap_or(std::cmp::Ordering::Equal)
-        })
-        .map(|worst| {
-            if worst.skipped() {
-                worst
-            } else {
-                TestResult::with_note(
-                    "nist::random_excursions_variant",
-                    (m * worst.p_value).min(1.0),
-                    format!(
-                        "Bonferroni over {m} states; worst: {}",
-                        worst.note.unwrap_or_default()
-                    ),
-                )
-                .with_statistic(
-                    "smallest state p-value",
-                    worst.p_value,
-                    None,
-                    "Bonferroni bound",
-                )
-            }
-        })
-        .unwrap_or_else(|| TestResult::insufficient("nist::random_excursions_variant", "J < 500"))
+    super::bonferroni_states(
+        "nist::random_excursions_variant",
+        random_excursions_variant_all(bits),
+    )
 }
 
 /// Run all 18 sub-tests and return a result per state.

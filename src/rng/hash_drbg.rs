@@ -3,9 +3,9 @@
 //!
 //! The mechanism (Hash_df, Hashgen, the V and C updates, the reseed interval
 //! and wiping of V and C) is `cryptography::HashDrbg`; this module seeds it,
-//! defines the stream the battery reads, and adapts it to [`Rng`].
+//! defines the stream the battery reads, and adapts it to [`Rng`](super::Rng).
 //!
-//! The streaming [`Rng`] path makes one Generate request of `GENERATE_SIZE`
+//! The streaming [`Rng`](super::Rng) path makes one Generate request of `GENERATE_SIZE`
 //! (256) bytes per refill, which is Hashgen of eight blocks followed by one
 //! §10.1.1.4 update, and serves those bytes in order.  For a CAVP-conformant
 //! single `Generate(N bits)` use [`HashDrbg::generate`], the path the
@@ -40,13 +40,9 @@
 //! # Author
 //! NIST (specification); Darrell Long (Rust implementation).
 
-use cryptography::{cprng::hash_drbg::SEEDLEN, DrbgError};
-
-use super::{
-    os::{os_random, OS_FAILED},
-    ByteBuffered, Rng,
-};
-use std::io;
+#[cfg(test)]
+use super::Rng;
+use cryptography::cprng::hash_drbg::SEEDLEN;
 
 /// SHA-256 output, in bytes: one Hashgen block.
 const OUTLEN: usize = 32;
@@ -57,133 +53,13 @@ const GENERATE_BLOCKS: usize = 8;
 /// Bytes per streaming refill: one Generate request.
 const GENERATE_SIZE: usize = OUTLEN * GENERATE_BLOCKS;
 
-/// Nonce bytes drawn by [`HashDrbg::from_os_rng`], half the 256-bit security
-/// strength (SP 800-90A §8.6.7).
-const NONCE_BYTES: usize = 16;
-
-/// Hash_DRBG instantiated with SHA-256 per NIST SP 800-90A §10.1.1.
-pub struct HashDrbg {
-    core: cryptography::HashDrbg,
-    /// Buffered output of one streaming Generate request.
-    buf: [u8; GENERATE_SIZE],
-    offset: usize,
-}
-
-/// The mechanism's refusal, as a panic: this adapter neither reseeds nor
-/// splits a request.
-fn refused(error: DrbgError) -> ! {
-    panic!("Hash_DRBG: {error}")
-}
-
-impl HashDrbg {
-    fn from_core(core: cryptography::HashDrbg) -> Self {
-        Self {
-            core,
-            buf: [0u8; GENERATE_SIZE],
-            offset: GENERATE_SIZE, // force refill on first use
-        }
-    }
-
-    /// Instantiate from OS entropy: a `SEEDLEN`-byte (55) entropy input and a
-    /// 16-byte nonce, no personalization.
-    ///
-    /// # Panics
-    /// Panics if the operating system's entropy source fails;
-    /// [`Self::try_from_os_rng`] returns the error instead.
-    #[must_use]
-    pub fn from_os_rng() -> Self {
-        Self::try_from_os_rng().expect(OS_FAILED)
-    }
-
-    /// Instantiate from the operating system, as [`Self::from_os_rng`].
-    ///
-    /// # Errors
-    /// Any error from [`os_random`].
-    pub fn try_from_os_rng() -> io::Result<Self> {
-        let mut seed = [0u8; SEEDLEN + NONCE_BYTES];
-        os_random(&mut seed)?;
-        let (entropy_input, nonce) = seed.split_at(SEEDLEN);
-        let core = cryptography::HashDrbg::instantiate(entropy_input, nonce, &[])
-            .unwrap_or_else(|e| refused(e));
-        cryptography::zeroize_slice(&mut seed);
-        Ok(Self::from_core(core))
-    }
-
-    /// Instantiate deterministically from explicit entropy input, nonce, and
-    /// personalization string (SP 800-90A §10.1.1.2, seed_material =
-    /// entropy_input ‖ nonce ‖ personalization_string).
-    ///
-    /// Exposed for known-answer testing and reproducible discrete use; the
-    /// battery uses [`from_os_rng`](Self::from_os_rng).
-    ///
-    /// # Panics
-    /// Panics if `entropy_input` is shorter than 32 bytes or `nonce` shorter
-    /// than 16, below the 256-bit security strength.
-    #[must_use]
-    pub fn from_entropy(entropy_input: &[u8], nonce: &[u8], personalization: &[u8]) -> Self {
-        let core = cryptography::HashDrbg::instantiate(entropy_input, nonce, personalization)
-            .unwrap_or_else(|e| refused(e));
-        Self::from_core(core)
-    }
-
-    /// SP 800-90A §10.1.1.4 Generate: exactly `nbytes` as one discrete
-    /// request, the CAVP-conformant path.  It deliberately differs from the
-    /// streaming [`Rng`] path, which requests 256 bytes per refill.
-    ///
-    /// # Panics
-    /// Panics past the reseed interval, or if `nbytes` exceeds 2¹⁹ bits.
-    pub fn generate(&mut self, nbytes: usize, additional_input: &[u8]) -> Vec<u8> {
-        let mut out = vec![0u8; nbytes];
-        self.core
-            .generate(&mut out, additional_input)
-            .unwrap_or_else(|e| refused(e));
-        out
-    }
-}
-
-impl ByteBuffered<GENERATE_SIZE> for HashDrbg {
-    fn buffer(&self) -> &[u8; GENERATE_SIZE] {
-        &self.buf
-    }
-
-    fn offset_mut(&mut self) -> &mut usize {
-        &mut self.offset
-    }
-
-    /// One Generate request of `GENERATE_SIZE` bytes, no additional input.
-    fn refill(&mut self) {
-        self.core
-            .generate(&mut self.buf, &[])
-            .unwrap_or_else(|e| refused(e));
-    }
-}
-
-impl Default for HashDrbg {
-    fn default() -> Self {
-        Self::from_os_rng()
-    }
-}
-
-impl Rng for HashDrbg {
-    fn next_u32(&mut self) -> u32 {
-        u32::from_le_bytes(self.take_bytes::<4>())
-    }
-    fn next_u64(&mut self) -> u64 {
-        u64::from_le_bytes(self.take_bytes::<8>())
-    }
-
-    /// From the buffer, eight bytes per word.
-    fn fill_native(&mut self, bytes: &mut [u8]) {
-        self.fill_words(bytes);
-    }
-}
-
-impl Drop for HashDrbg {
-    /// Wipe the buffered output; the mechanism wipes V and C itself.
-    fn drop(&mut self) {
-        cryptography::zeroize_slice(&mut self.buf);
-    }
-}
+super::drbg_adapter::define_drbg_adapter!(
+    HashDrbg,
+    cryptography::HashDrbg,
+    GENERATE_SIZE,
+    SEEDLEN,
+    "Hash_DRBG"
+);
 
 #[cfg(test)]
 mod tests {
@@ -253,7 +129,7 @@ mod tests {
         assert_eq!(returned, expected);
     }
 
-    /// Streaming [`Rng`] path golden: 4096 `next_u32` words (64 refills of
+    /// Streaming [`Rng`](super::Rng) path golden: 4096 `next_u32` words (64 refills of
     /// eight Hashgen blocks, each followed by the §10.1.1.4 update) from the
     /// same instantiation as the KATs above.  Values come from an independent
     /// Python replica of this streaming layout, so the Hashgen counter and

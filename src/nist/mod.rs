@@ -25,6 +25,39 @@ pub mod serial; // §2.11
 pub mod spectral; // §2.6
 pub mod universal; // §2.9
 
+/// Reduce the excursion states, preserving their common skipped result.
+fn bonferroni_states(name: &'static str, results: Vec<TestResult>) -> TestResult {
+    let m = results.len() as f64;
+    results
+        .into_iter()
+        .min_by(|a, b| {
+            a.p_value
+                .partial_cmp(&b.p_value)
+                .unwrap_or(std::cmp::Ordering::Equal)
+        })
+        .map(|worst| {
+            if worst.skipped() {
+                worst
+            } else {
+                TestResult::with_note(
+                    name,
+                    (m * worst.p_value).min(1.0),
+                    format!(
+                        "Bonferroni over {m} states; worst: {}",
+                        worst.note.unwrap_or_default()
+                    ),
+                )
+                .with_statistic(
+                    "smallest state p-value",
+                    worst.p_value,
+                    None,
+                    "Bonferroni bound",
+                )
+            }
+        })
+        .unwrap_or_else(|| TestResult::insufficient(name, "J < 500"))
+}
+
 #[cfg(test)]
 mod test_vectors;
 
