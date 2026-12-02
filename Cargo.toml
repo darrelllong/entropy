@@ -170,7 +170,7 @@ cryptography = ["dep:cryptography-rs"]
 # published. It pulls rump's `wipe` feature transitively, so `BigUint`
 # scrubs its limbs on drop — which is why the dependency is optional; see
 # the feature above.
-cryptography-rs = { version = "0.8", path = "../cryptography", optional = true }
+cryptography-rs = { version = "0.9", path = "../cryptography", optional = true }
 rustfft         = { version = "6.2", optional = true }
 
 # `OsRng` on Windows.  The crate forbids `unsafe`, so it cannot declare the
