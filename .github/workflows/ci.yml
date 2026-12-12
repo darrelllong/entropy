@@ -44,8 +44,9 @@ jobs:
       # they live on a development machine.
       #
       # Both siblings are pinned, by full SHA, to the commits this crate is
-      # verified against (cryptography 49da243, rump 0c015f3), so a push to
-      # either repository cannot change what CI builds.  These pins must move
+      # verified against (cryptography da7a053, which is 0.9.1, and rump
+      # 87a6e46), so a push to either repository cannot change what CI
+      # builds.  These pins must move
       # together with any change here that needs newer siblings, and as a
       # pair, since cryptography takes rump by path.
       #
@@ -64,12 +65,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: darrelllong/cryptography
-          ref: 49da2434164a1ef262514ea547ed6fcf2b041529
+          ref: da7a053670983bdc934ed0484374d039ccece381
           path: cryptography
       - uses: actions/checkout@v4
         with:
           repository: darrelllong/rump
-          ref: 0c015f34fe7693cde4703e91cf7c29bfcb982e17
+          ref: 87a6e46b12d6cd2202c71340bb601133cbbd264e
           path: rump
       - name: Install Rust ${{ matrix.rust }}
         run: rustup toolchain install ${{ matrix.rust }} --profile minimal --component clippy,rustfmt && rustup default ${{ matrix.rust }}

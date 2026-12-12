@@ -21,6 +21,7 @@ pub trait Action {
 
 macro_rules! registry {
     ($($name:literal => $rng:expr),+ $(,)?) => {
+        /// The name of every generator in the registry, in its order.
         pub const NAMES: &[&str] = &[$($name),+];
 
         pub fn dispatch<A: Action>(name: &str, action: A) -> Option<A::Output> {
