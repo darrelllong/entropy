@@ -21,3 +21,6 @@ pilot_result_*/
 
 # Python bytecode caches in scripts/ and tests/
 __pycache__/
+
+# macOS Finder metadata
+.DS_Store
